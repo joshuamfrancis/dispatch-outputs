@@ -63,6 +63,25 @@ A single 16GB card runs the 27B dense model at roughly **30 tok/s** with a slive
 
 **AM5 variant (+≈ $470, ≈ $2,930):** Ryzen 5 7600 ($289) + B650 ($240) + 32GB DDR5-6000 ($589). No inference benefit; you're paying for the AM5 upgrade path and PCIe 5.0.
 
+### 2a. Upgrade-ready variant (≈ AUD $2,580 now → ≈ $3,780 with a second GPU later)
+
+Same as the target build, but the base hardware is chosen so a second RTX 5060 Ti can be dropped in later, reaching the up tier's 32GB VRAM for ≈ $930 less than building §4 outright.
+
+| Change vs §2 | Item | Est. price (AUD) | Delta |
+|---|---|---|---|
+| Motherboard | ATX B550 with a **second x16-length slot ≥ 3 slots below the first** (check the manual's slot layout) | $190 | +$20 |
+| PSU | **850W** 80+ Gold, modular (two 180W GPUs + system ≈ 500W peak) | $190 | +$70 |
+| Case | Mid-tower with ≥ 7 expansion slots and strong front intake (2–3 fans) | $130 | +$30 |
+| **Total now** | | **≈ $2,577** | **+$120** |
+| **Later:** 2nd GPU | RTX 5060 Ti 16GB | $1,199 | |
+| **Total with 2 GPUs** | | **≈ $3,776** | vs §4 ≈ $4,690 |
+
+**Notes:**
+- The second slot on B550 boards usually runs at **PCIe 3.0 x4 via the chipset**. That's fine for Ollama/llama.cpp layer split, which sends little data between cards; it only slows model loading onto that card. It is a poor fit for vLLM tensor parallelism, which wants fast GPU-to-GPU links — use §4 if that's the plan.
+- Leave at least one empty slot's gap between the two cards; dual-slot 5060 Ti coolers need it to breathe under sustained 24/7 load.
+- Buy the same 5060 Ti model for both slots if possible — it simplifies `CUDA_VISIBLE_DEVICES` ordering and thermal tuning.
+- Trade-off vs §4: no AM5 upgrade path, DDR4 instead of DDR5, and 1TB instead of 2TB storage (add a second NVMe later if needed). None of these affect token generation speed when the model sits fully in VRAM.
+
 **Category links to build from:** [RTX 5000 series](https://www.centrecom.com.au/rtx-5000-series) · [AMD AM5 CPUs](https://www.centrecom.com.au/amd-am5-9000-series) · [AM5 motherboards](https://www.centrecom.com.au/amd-socket-am5-2) · [DDR5 RAM](https://www.centrecom.com.au/ddr5-desktop-ram) · [NVMe SSDs](https://www.centrecom.com.au/nvme-ssd) · [ATX PSUs](https://www.centrecom.com.au/atx-power-supplies) · [Mid-tower cases](https://www.centrecom.com.au/mid-tower)
 
 **Expected performance:** Qwen3.6-27B at Q4_K_M ≈ 30 tok/s generation with a small spill to RAM and ~65K context. The 35B-A3B and Qwen3-Coder-30B MoE models run with experts partly in system RAM; because only ~3B parameters are active per token they stay interactive — benchmark on your box with `ollama run --verbose`. Not intended for high-concurrency serving.
