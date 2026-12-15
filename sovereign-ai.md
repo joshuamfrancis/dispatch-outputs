@@ -65,7 +65,7 @@ A single 16GB card runs the 27B dense model at roughly **30 tok/s** with a slive
 
 ### 2a. Upgrade-ready variant (≈ AUD $2,580 now → ≈ $3,780 with a second GPU later)
 
-Same as the target build, but the base hardware is chosen so a second RTX 5060 Ti can be dropped in later, reaching the up tier's 32GB VRAM for ≈ $930 less than building §4 outright.
+Same as the target build, but the base hardware is chosen so a second RTX 5060 Ti can be dropped in later, reaching the up tier's 32GB VRAM for ≈ $910 less than building §4 outright.
 
 | Change vs §2 | Item | Est. price (AUD) | Delta |
 |---|---|---|---|
